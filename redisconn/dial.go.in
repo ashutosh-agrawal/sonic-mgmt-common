@@ -1,0 +1,14 @@
+package redisconn
+
+import (
+	"context"
+	"net"
+	"time"
+
+	swssredis "github.com/sonic-net/sonic-swss-common/goext/redisconn"
+)
+
+// DialUnixContext opens the selected Unix socket through the native SWSS Common dialer.
+func DialUnixContext(ctx context.Context, path string, timeout time.Duration, authenticate bool) (net.Conn, error) {
+	return swssredis.DialUnixContext(ctx, path, timeout, authenticate)
+}

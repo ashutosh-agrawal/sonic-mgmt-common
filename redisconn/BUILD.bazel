@@ -1,0 +1,20 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+# Make supplies dial.go from the installed SWSS Common SDK.
+copy_file(
+    name = "bazel_dial_source",
+    src = "dial.go.in",
+    out = "bazel_dial.go",
+)
+
+go_library(
+    name = "redisconn",
+    srcs = [
+        ":bazel_dial_source",
+        "doc.go",
+    ],
+    importpath = "github.com/Azure/sonic-mgmt-common/redisconn",
+    visibility = ["//visibility:public"],
+    deps = ["@sonic_swss_common//goext/redisconn"],
+)

@@ -37,6 +37,7 @@ go_library(
     importpath = "github.com/Azure/sonic-mgmt-common/translib/db",
     visibility = ["//visibility:public"],
     deps = [
+        "//redisconn",
         "//cvl",
         "//cvl/common",
         "//translib/tlerr",
